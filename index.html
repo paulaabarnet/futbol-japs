@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futbol JAPS - Tu web de fútbol español</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #002D5A;
+    --navy-dark: #001e3e;
+    --navy-light: #003a73;
+    --accent: #e8b400;
+    --accent2: #1a6fc4;
+    --red: #d93025;
+    --green: #1a7a3c;
+    --orange: #e07b00;
+    --bg: #f4f6f9;
+    --white: #ffffff;
+    --gray-light: #e8ecf1;
+    --gray: #8a9ab0;
+    --text: #1a2535;
+    --text-light: #4a5a70;
+    --champions: #1a6fc4;
+    --europa: #e07b00;
+    --conference: #1a7a3c;
+    --descenso: #d93025;
+    --shadow: 0 2px 12px rgba(0,45,90,0.10);
+    --shadow-lg: 0 8px 32px rgba(0,45,90,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    height: 56px;
+    gap: 8px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    margin-right: 20px;
+    flex-shrink: 0;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .logo-futbol {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .logo-japs {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 3px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2px;
+    flex: 1;
+  }
+
+  .nav-link {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover { color: var(--white); background: rgba(255,255,255,0.1); }
+  .nav-link.active { color: var(--accent); background: rgba(232,180,0,0.12); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+  }
+
+  .btn-search {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 6px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+  }
+  .btn-search:hover { color: white; background: rgba(255,255,255,0.1); }
+
+  .btn-user {
+    width: 32px;
+    height: 32px;
+    background: var(--accent2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px;
+  }
+
+  .page-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--gray-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .card-link {
+    font-size: 12px;
+    color: var(--accent2);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .card-link:hover { text-decoration: underline; }
+
+  /* ===== HOME PAGE ===== */
+  .home-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+  }
+
+  .home-left { display: flex; flex-direction: column; gap: 24px; }
+  .home-right { display: flex; flex-direction: column; gap: 24px; }
+
+  /* Classification table */
+  .tabla-clasificacion {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .tabla-clasificacion thead tr {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+  }
+
+  .tabla-clasificacion thead th {
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .tabla-clasificacion thead th:nth-child(2) { text-align: left; }
+
+  .tabla-clasificacion tbody tr {
+    border-bottom: 1px solid var(--gray-light);
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .tabla-clasificacion tbody tr:hover { background: #f0f4f9; }
+
+  .tabla-clasificacion td {
+    padding: 9px 8px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 13px;
+  }
+
+  .tabla-clasificacion td:nth-child(2) { text-align: left; }
+  .tabla-clasificacion td:nth-child(3) { font-weight: 700; color: var(--text); }
+
+  .pos-num {
+    font-weight: 700;
+    font-size: 13px;
+    width: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pos-bar {
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  .pos-champions { background: var(--champions); }
+  .pos-europa { background: var(--europa); }
+  .pos-conference { background: var(--conference); }
+  .pos-descenso { background: var(--descenso); }
+  .pos-none { background: transparent; }
+
+  .team-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .escudo {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: white;
+    font-weight: 700;
+  }
+
+  .pts-col { font-weight: 700 !important; color: var(--navy) !important; }
+
+  /* Row highlights */
+  .row-highlight-user { background: rgba(232,180,0,0.07) !important; }
+  .row-highlight-descenso { background: rgba(217,48,37,0.05) !important; }
+
+  /* Próximos partidos widget */
+  .proximo-partido {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--gray-light);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .proximo-partido:last-child { border-bottom: none; }
+  .proximo-partido:hover { background: #f4f6f9; }
+
+  .partido-escudos {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .partido-vs {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  .partido-info {
+    text-align: right;
+  }
+
+  .partido-fecha {
+    font-size: 11px;
+    color: var(--gray);
+    font-weight: 500;
+  }
+
+  .partido-hora {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* Noticias widget */
+  .noticia-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--gray-light);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .noticia-item:last-child { border-bottom: none; }
+  .noticia-item:hover { background: #f4f6f9; }
+
+  .noticia-img {
+    width: 64px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .noticia-body { flex: 1; }
+
+  .noticia-titulo {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  .noticia-fecha {
+    font-size: 11px;
+    color: var(--gray);
+  }
+
+  /* Jornada home */
+  .jornada-home-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .partido-card-mini {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid var(--gray-light);
+  }
+  .partido-card-mini:hover { background: #e8ecf4; border-color: var(--accent2); }
+
+  .partido-mini-team {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .partido-mini-result {
+    background: var(--navy);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  .partido-mini-upcoming {
+    background: var(--bg);
+    color: var(--gray);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    border: 1px dashed var(--gray-light);
+    text-align: center;
+  }
+
+  /* ===== COMPETICIONES PAGE ===== */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
+  }
+
+  .liga-selector {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .liga-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 2px solid var(--gray-light);
+    background: white;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Barlow', sans-serif;
+  }
+  .liga-btn.active {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: white;
+  }
+  .liga-btn:hover:not(.active) { border-color: var(--navy); color: var(--navy); }
+
+  .goleadores-list { padding: 8px 0; }
+
+  .goleador-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--gray-light);
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .goleador-item:last-child { border-bottom: none; }
+  .goleador-item:hover { background: #f4f6f9; }
+
+  .goleador-rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--gray-light);
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .goleador-rank.top3 { color: var(--accent); }
+
+  .goleador-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .goleador-info { flex: 1; }
+  .goleador-nombre { font-size: 13px; font-weight: 700; color: var(--text); }
+  .goleador-equipo { font-size: 11px; color: var(--gray); font-weight: 500; }
+
+  .goleador-goles {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+
+  /* Legend */
+  .leyenda {
+    display: flex;
+    gap: 16px;
+    padding: 12px 20px;
+    background: #f8f9fb;
+    border-top: 1px solid var(--gray-light);
+    flex-wrap: wrap;
+  }
+
+  .leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+
+  .leyenda-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  /* ===== PARTIDOS PAGE ===== */
+  .jornada-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .jornada-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid var(--gray-light);
+    background: white;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Barlow', sans-serif;
+  }
+  .jornada-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .jornada-btn.active { border-color: var(--navy); background: var(--navy); color: white; }
+
+  .partidos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .partido-full-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+  .partido-full-card:hover { border-color: var(--accent2); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+  .partido-equipos {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .partido-team {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .escudo-lg {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  .team-name-lg {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+  }
+
+  .score-box {
+    background: var(--navy);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    padding: 8px 16px;
+    border-radius: 8px;
+    letter-spacing: 2px;
+    min-width: 72px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .score-upcoming {
+    background: var(--bg);
+    color: var(--gray);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    border: 2px dashed var(--gray-light);
+    text-align: center;
+    min-width: 72px;
+    flex-shrink: 0;
+  }
+
+  .partido-meta {
+    font-size: 11px;
+    color: var(--gray);
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .btn-detalle {
+    font-size: 11px;
+    color: var(--accent2);
+    font-weight: 700;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: 'Barlow', sans-serif;
+    text-decoration: underline;
+    letter-spacing: 0.3px;
+  }
+
+  /* ===== ESTADÍSTICAS PAGE ===== */
+  .stats-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    background: white;
+    border-radius: 10px;
+    padding: 4px;
+    box-shadow: var(--shadow);
+    width: fit-content;
+  }
+
+  .stats-tab {
+    padding: 10px 28px;
+    border-radius: 8px;
+    border: none;
+    background: none;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .stats-tab.active { background: var(--navy); color: white; }
+  .stats-tab:hover:not(.active) { background: var(--bg); }
+
+  .player-card-feature {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    color: white;
+    margin-bottom: 24px;
+  }
+
+  .player-avatar-lg {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 800;
+    font-family: 'Barlow Condensed', sans-serif;
+    flex-shrink: 0;
+    border: 3px solid var(--accent);
+  }
+
+  .player-feature-info h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .player-feature-info p { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+  .player-pos-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .stats-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-box {
+    background: white;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--gray);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  .stats-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .ranking-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--gray-light);
+    font-size: 13px;
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .ranking-item:last-child { border-bottom: none; }
+  .ranking-item:hover { background: #f4f6f9; }
+
+  .ranking-pos {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gray-light);
+    width: 20px;
+    text-align: center;
+  }
+  .ranking-pos.gold { color: #c8a400; }
+  .ranking-pos.silver { color: #8a9aaa; }
+  .ranking-pos.bronze { color: #b07030; }
+
+  .ranking-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .ranking-name { flex: 1; font-weight: 600; color: var(--text); }
+  .ranking-team { font-size: 11px; color: var(--gray); }
+  .ranking-val { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 800; color: var(--navy); }
+
+  /* Heatmap */
+  .heatmap-container {
+    background: #2a5c2a;
+    border-radius: 10px;
+    padding: 16px;
+    aspect-ratio: 3/2;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .field-lines {
+    width: 90%;
+    height: 85%;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .field-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30%;
+    height: 50%;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+
+  .field-midline {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .heat-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(20px);
+    pointer-events: none;
+  }
+
+  .heat-1 { width: 80px; height: 70px; background: rgba(255,100,0,0.6); top: 40%; left: 45%; }
+  .heat-2 { width: 60px; height: 50px; background: rgba(255,200,0,0.5); top: 55%; left: 35%; }
+  .heat-3 { width: 50px; height: 40px; background: rgba(255,100,0,0.4); top: 30%; left: 50%; }
+  .heat-4 { width: 40px; height: 35px; background: rgba(255,50,0,0.3); top: 60%; left: 55%; }
+
+  /* ===== NOTICIAS PAGE ===== */
+  .noticias-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+  }
+
+  .noticia-hero {
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+    background: var(--navy);
+    box-shadow: var(--shadow);
+  }
+  .noticia-hero:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+  .noticia-hero-img {
+    width: 100%;
+    height: 220px;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--accent2) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .noticia-hero-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(transparent, var(--navy));
+  }
+
+  .noticia-hero-body {
+    padding: 16px 20px;
+    background: var(--navy);
+    color: white;
+  }
+
+  .noticia-hero-titulo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .noticia-hero-desc { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.5; margin-bottom: 12px; }
+
+  .btn-leer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    font-family: 'Barlow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .btn-leer:hover { background: #ffd000; }
+
+  .noticias-secundarias {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .noticia-sec-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+  .noticia-sec-card:hover { border-color: var(--accent2); transform: translateY(-1px); }
+
+  .noticia-sec-img {
+    width: 100px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--accent2) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .noticia-sec-body { padding: 10px 14px; flex: 1; }
+  .noticia-sec-titulo { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.4; margin-bottom: 4px; }
+  .noticia-sec-fecha { font-size: 11px; color: var(--gray); }
+
+  /* Breaking news sidebar */
+  .breaking-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--gray-light);
+    font-size: 12px;
+  }
+  .breaking-item:last-child { border-bottom: none; }
+
+  .breaking-time { color: var(--gray); font-weight: 600; font-size: 11px; min-width: 36px; flex-shrink: 0; }
+  .breaking-text { color: var(--text); line-height: 1.4; }
+
+  /* Forum sidebar */
+  .forum-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--gray-light);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .forum-item:last-child { border-bottom: none; }
+  .forum-item:hover { background: #f4f6f9; }
+
+  .forum-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    background: var(--bg);
+  }
+
+  .forum-body { flex: 1; }
+  .forum-titulo { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.4; }
+  .forum-meta { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+  /* ===== COMUNITAT PAGE ===== */
+  .comunitat-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
+  }
+
+  .forum-search {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .input-search {
+    flex: 1;
+    border: 2px solid var(--gray-light);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input-search:focus { border-color: var(--accent2); }
+
+  .btn-nuevo {
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .btn-nuevo:hover { background: var(--navy-light); }
+
+  .tema-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+  .tema-card:hover { border-color: var(--accent2); transform: translateX(2px); }
+
+  .tema-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Barlow Condensed', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .tema-body { flex: 1; }
+  .tema-titulo { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .tema-autor { font-size: 12px; color: var(--gray); font-weight: 500; }
+  .tema-replies {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--gray);
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .trending-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--gray-light);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .trending-item:last-child { border-bottom: none; }
+  .trending-item:hover { background: #f4f6f9; }
+
+  .trending-tema { font-weight: 600; color: var(--text); flex: 1; line-height: 1.3; }
+  .trending-count {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+
+  .categoria-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .categoria-item:last-child { border-bottom: none; }
+  .categoria-item:hover { background: #f4f6f9; }
+
+  .cat-name { font-weight: 600; color: var(--text); }
+  .cat-count { color: var(--gray); font-weight: 600; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    padding: 20px 0;
+    margin-top: 40px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer-link {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: white; }
+
+  /* ===== BADGES & TAGS ===== */
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .badge-live { background: var(--red); color: white; }
+  .badge-new { background: var(--accent2); color: white; }
+  .badge-op { background: var(--green); color: white; }
+
+  /* Escudos de equipos con colores */
+  .e-rm { background: #ffffff; color: #f0bc00; border: 2px solid #f0bc00; }
+  .e-bar { background: #a50044; color: #004d98; }
+  .e-atm { background: #ce3524; color: #272e61; }
+  .e-ath { background: #ee2523; color: #ffffff; }
+  .e-rso { background: #003087; color: #ffffff; }
+  .e-vil { background: #ffda00; color: #009f5d; }
+  .e-bet { background: #00a650; color: #ffffff; }
+  .e-esp { background: #0070b8; color: #ffffff; }
+  .e-cel { background: #6bbbd4; color: #ffffff; }
+  .e-osa { background: #d4211b; color: #000000; }
+  .e-val { background: #ff5200; color: #000000; }
+  .e-gir { background: #c40000; color: #ffffff; }
+  .e-get { background: #0066b3; color: #c8102e; }
+  .e-sev { background: #d2122e; color: #ffffff; }
+  .e-ray { background: #cc0000; color: #ffffff; }
+  .e-leg { background: #1e5c9a; color: #ffffff; }
+  .e-alv { background: #1e3a5f; color: #ffffff; }
+  .e-las { background: #f5a623; color: #002b6b; }
+  .e-mal { background: #e8121d; color: #000000; }
+  .e-dep { background: #0070b8; color: #ffffff; }
+
+  /* ===== UTILS ===== */
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .text-right { text-align: right; }
+  .flex { display: flex; }
+  .flex-between { display: flex; justify-content: space-between; align-items: center; }
+  .gap-8 { gap: 8px; }
+  .gap-16 { gap: 16px; }
+  .w-full { width: 100%; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" onclick="showPage('inicio')">
+      <div class="logo-icon">⚽</div>
+      <div class="logo-text">
+        <span class="logo-futbol">Futbol</span>
+        <span class="logo-japs">JAPS</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <span class="nav-link" id="nav-competiciones" onclick="showPage('competiciones')">Competiciones</span>
+      <span class="nav-link" id="nav-partidos" onclick="showPage('partidos')">Partidos</span>
+      <span class="nav-link" id="nav-estadisticas" onclick="showPage('estadisticas')">Estadísticas</span>
+      <span class="nav-link" id="nav-noticias" onclick="showPage('noticias')">Noticias</span>
+      <span class="nav-link" id="nav-comunitat" onclick="showPage('comunitat')">Comunidad</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-search" title="Buscar">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <div class="btn-user">U</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- INICIO -->
+<!-- ============================================================ -->
+<div id="page-inicio" class="page active">
+  <div class="container">
+    <div class="home-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="home-left">
+
+        <!-- Clasificación -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Clasificación LaLiga EA Sports</span>
+            <span class="card-link" onclick="showPage('competiciones')">Ver completa</span>
+          </div>
+          <table class="tabla-clasificacion">
+            <thead>
+              <tr>
+                <th></th><th>Equipo</th><th>PT</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>GD</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-home"></tbody>
+          </table>
+          <div class="leyenda">
+            <div class="leyenda-item"><div class="leyenda-dot" style="background:var(--champions)"></div>Champions</div>
+            <div class="leyenda-item"><div class="leyenda-dot" style="background:var(--europa)"></div>Europa League</div>
+            <div class="leyenda-item"><div class="leyenda-dot" style="background:var(--conference)"></div>Conference</div>
+            <div class="leyenda-item"><div class="leyenda-dot" style="background:var(--descenso)"></div>Descenso</div>
+          </div>
+        </div>
+
+        <!-- Jornada actual -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Jornada 28 · LaLiga EA Sports</span>
+            <span class="card-link" onclick="showPage('partidos')">Ver todos</span>
+          </div>
+          <div class="jornada-home-grid" id="jornada-home"></div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="home-right">
+
+        <!-- Próximos partidos Barça -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Próximos partidos del Barça</span>
+          </div>
+          <div id="proximos-barca"></div>
+        </div>
+
+        <!-- Noticias -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Noticias</span>
+            <span class="card-link" onclick="showPage('noticias')">Ver más</span>
+          </div>
+          <div id="noticias-home"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- COMPETICIONES -->
+<!-- ============================================================ -->
+<div id="page-competiciones" class="page">
+  <div class="container">
+    <h1 class="page-title">Competiciones</h1>
+
+    <div class="liga-selector">
+      <button class="liga-btn active">LaLiga EA Sports</button>
+      <button class="liga-btn">Champions League</button>
+      <button class="liga-btn">Copa del Rey</button>
+    </div>
+
+    <div class="comp-grid">
+      <!-- Full table -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">LaLiga EA Sports · Temporada 2025/26</span>
+          <span style="font-size:12px;color:var(--gray);">Jornada 28</span>
+        </div>
+        <table class="tabla-clasificacion">
+          <thead>
+            <tr><th></th><th>Equipo</th><th>PT</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>GF</th><th>GC</th><th>GD</th></tr>
+          </thead>
+          <tbody id="tabla-full"></tbody>
+        </table>
+        <div class="leyenda">
+          <div class="leyenda-item"><div class="leyenda-dot" style="background:var(--champions)"></div>Champions League (1-4)</div>
+          <div class="leyenda-item"><div class="leyenda-dot" style="background:var(--europa)"></div>Europa League (5)</div>
+          <div class="leyenda-item"><div class="leyenda-dot" style="background:var(--conference)"></div>Conference (6)</div>
+          <div class="leyenda-item"><div class="leyenda-dot" style="background:var(--descenso)"></div>Descenso (16-18)</div>
+        </div>
+      </div>
+
+      <!-- Goleadores -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Goleadores</span>
+          </div>
+          <div class="goleadores-list" id="goleadores-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PARTIDOS -->
+<!-- ============================================================ -->
+<div id="page-partidos" class="page">
+  <div class="container">
+    <h1 class="page-title">Partidos</h1>
+
+    <div class="jornada-nav">
+      <button class="jornada-btn" onclick="setJornada('prev')">← Jornada Anterior</button>
+      <button class="jornada-btn active" id="jornada-label" onclick="setJornada('actual')">Jornada Actual</button>
+      <button class="jornada-btn" onclick="setJornada('next')">Próxima Jornada →</button>
+    </div>
+
+    <div class="partidos-grid" id="partidos-grid"></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ESTADÍSTICAS -->
+<!-- ============================================================ -->
+<div id="page-estadisticas" class="page">
+  <div class="container">
+    <h1 class="page-title">Estadísticas</h1>
+
+    <div class="stats-tabs">
+      <button class="stats-tab active" onclick="setStatsTab('equipos')">Equipos</button>
+      <button class="stats-tab" onclick="setStatsTab('jugadores')">Jugadores</button>
+    </div>
+
+    <!-- Equipos tab -->
+    <div id="stats-equipos">
+      <div class="stats-grid-4">
+        <div class="stat-box"><div class="stat-value" style="color:var(--accent2)">38</div><div class="stat-label">Partidos jornada</div></div>
+        <div class="stat-box"><div class="stat-value">2.7</div><div class="stat-label">Goles por partido</div></div>
+        <div class="stat-box"><div class="stat-value" style="color:var(--red)">78</div><div class="stat-label">Total goles</div></div>
+        <div class="stat-box"><div class="stat-value" style="color:var(--green)">62%</div><div class="stat-label">% Victorias local</div></div>
+      </div>
+      <div class="stats-two-col">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Más goles anotados</span></div>
+          <div id="ranking-goles-equipo"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Menos goles encajados</span></div>
+          <div id="ranking-menos-goles"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jugadores tab -->
+    <div id="stats-jugadores" style="display:none">
+      <div class="player-card-feature">
+        <div class="player-avatar-lg">JB</div>
+        <div class="player-feature-info">
+          <h3>Jude Bellingham</h3>
+          <p>Real Madrid · Centrocampista</p>
+          <span class="player-pos-badge">Centrocampista</span>
+        </div>
+        <div style="margin-left:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div style="text-align:center"><div style="font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;color:var(--accent)">25/4</div><div style="font-size:11px;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.5px">Goles/Asistencias</div></div>
+          <div style="text-align:center"><div style="font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;color:var(--accent)">112</div><div style="font-size:11px;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.5px">Recuperaciones</div></div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Mapa de calor · Último partido</span></div>
+          <div style="padding:12px">
+            <div class="heatmap-container">
+              <div class="field-lines">
+                <div class="field-midline"></div>
+                <div class="field-center"></div>
+                <div class="heat-blob heat-1"></div>
+                <div class="heat-blob heat-2"></div>
+                <div class="heat-blob heat-3"></div>
+                <div class="heat-blob heat-4"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">Estadísticas temporada</span></div>
+          <div style="padding:16px;display:flex;flex-direction:column;gap:10px;">
+            <div id="player-stats-bars"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-two-col">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Ranking LaLiga · Asistencias</span></div>
+          <div id="ranking-asistencias"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Ranking LaLiga · Goles</span></div>
+          <div id="ranking-goles-jugador"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- NOTICIAS -->
+<!-- ============================================================ -->
+<div id="page-noticias" class="page">
+  <div class="container">
+    <h1 class="page-title">Noticias</h1>
+    <div class="noticias-grid">
+      <div>
+        <!-- Hero -->
+        <div class="noticia-hero">
+          <div class="noticia-hero-img">⚽</div>
+          <div class="noticia-hero-body">
+            <div class="noticia-hero-titulo">Pedri, el centrocampista estrella del Barça, renueva hasta el 2030</div>
+            <div class="noticia-hero-desc">El centrocampista catalán amplía su contrato con el FC Barcelona hasta junio de 2030. El club blaugrana confirma la renovación con una mejora salarial considerable.</div>
+            <button class="btn-leer">Leer más →</button>
+          </div>
+        </div>
+
+        <!-- Secundarias -->
+        <div class="noticias-secundarias" id="noticias-sec"></div>
+      </div>
+
+      <!-- Sidebar -->
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="card">
+          <div class="card-header"><span class="card-title">🔴 Última hora</span></div>
+          <div id="ultima-hora"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">💬 Foro destacado</span></div>
+          <div id="foro-sidebar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- COMUNIDAD -->
+<!-- ============================================================ -->
+<div id="page-comunitat" class="page">
+  <div class="container">
+    <h1 class="page-title">Comunidad</h1>
+    <p style="color:var(--text-light);margin-top:-16px;margin-bottom:24px;font-size:14px;">Participa en debates con otros aficionados</p>
+
+    <div class="comunitat-grid">
+      <div>
+        <div class="forum-search">
+          <input class="input-search" type="text" placeholder="Busca un tema...">
+          <button class="btn-nuevo">+ Crear nuevo tema</button>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <span style="font-size:12px;color:var(--gray);font-weight:600">Temas en el foro</span>
+          <div style="display:flex;gap:8px">
+            <span style="font-size:11px;background:var(--navy);color:white;padding:4px 12px;border-radius:20px;font-weight:600;cursor:pointer">Reciente</span>
+            <span style="font-size:11px;border:1px solid var(--gray-light);padding:4px 12px;border-radius:20px;font-weight:600;cursor:pointer;color:var(--text-light)">🔥 Popular</span>
+          </div>
+        </div>
+
+        <div id="temas-foro"></div>
+      </div>
+
+      <!-- Sidebar -->
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="card">
+          <div class="card-header"><span class="card-title">🔥 Trending</span></div>
+          <div id="trending-temas"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Categorías</span></div>
+          <div id="categorias-foro"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:16px">⚽</span>
+      <span style="color:rgba(255,255,255,0.8);font-weight:600;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px">FUTBOL JAPS</span>
+    </div>
+    <div class="footer-links">
+      <span class="footer-link">Sobre nosotros</span>
+      <span class="footer-link">Contacto</span>
+      <span class="footer-link">Política de Privacidad</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== DATA =====
+const equipos = [
+  { pos:1,  nom:"Real Madrid",     esc:"RM", cls:"e-rm",  pt:60, pj:28, pg:19, pe:3,  pp:6,  gf:55, gc:22, gd:33 },
+  { pos:2,  nom:"FC Barcelona",    esc:"BA", cls:"e-bar", pt:58, pj:28, pg:18, pe:4,  pp:6,  gf:54, gc:25, gd:29 },
+  { pos:3,  nom:"Villarreal",      esc:"VI", cls:"e-vil", pt:46, pj:28, pg:14, pe:4,  pp:10, gf:48, gc:38, gd:10 },
+  { pos:4,  nom:"Atl. de Madrid",  esc:"AT", cls:"e-atm", pt:46, pj:28, pg:13, pe:7,  pp:8,  gf:39, gc:28, gd:11 },
+  { pos:5,  nom:"Real Betis",      esc:"BE", cls:"e-bet", pt:42, pj:28, pg:12, pe:6,  pp:10, gf:37, gc:36, gd:1  },
+  { pos:6,  nom:"RCD Espanyol",    esc:"ES", cls:"e-esp", pt:36, pj:28, pg:10, pe:6,  pp:12, gf:35, gc:45, gd:-10},
+  { pos:7,  nom:"Celta de Vigo",   esc:"CE", cls:"e-cel", pt:33, pj:28, pg:9,  pe:6,  pp:13, gf:38, gc:47, gd:-9 },
+  { pos:8,  nom:"Athletic Club",   esc:"ATH",cls:"e-ath", pt:32, pj:28, pg:9,  pe:5,  pp:14, gf:33, gc:43, gd:-10},
+  { pos:9,  nom:"Osasuna",         esc:"OS", cls:"e-osa", pt:32, pj:28, pg:9,  pe:5,  pp:14, gf:28, gc:38, gd:-10},
+  { pos:10, nom:"Real Sociedad",   esc:"RS", cls:"e-rso", pt:31, pj:28, pg:8,  pe:7,  pp:13, gf:32, gc:42, gd:-10},
+  { pos:11, nom:"Alavés",          esc:"AL", cls:"e-alv", pt:30, pj:28, pg:8,  pe:6,  pp:14, gf:27, gc:40, gd:-13},
+  { pos:12, nom:"Girona",          esc:"GI", cls:"e-gir", pt:28, pj:28, pg:7,  pe:7,  pp:14, gf:38, gc:51, gd:-13},
+  { pos:13, nom:"Sevilla",         esc:"SE", cls:"e-sev", pt:27, pj:28, pg:7,  pe:6,  pp:15, gf:29, gc:45, gd:-16},
+  { pos:14, nom:"Rayo Vallecano",  esc:"RV", cls:"e-ray", pt:26, pj:28, pg:7,  pe:5,  pp:16, gf:28, gc:48, gd:-20},
+  { pos:15, nom:"Valencia",        esc:"VA", cls:"e-val", pt:24, pj:28, pg:6,  pe:6,  pp:16, gf:26, gc:46, gd:-20},
+  { pos:16, nom:"Getafe",          esc:"GE", cls:"e-get", pt:24, pj:28, pg:6,  pe:6,  pp:16, gf:22, gc:44, gd:-22},
+  { pos:17, nom:"Mallorca",        esc:"MA", cls:"e-mal", pt:23, pj:28, pg:5,  pe:8,  pp:15, gf:24, gc:43, gd:-19},
+  { pos:18, nom:"Las Palmas",      esc:"LP", cls:"e-las", pt:21, pj:28, pg:5,  pe:6,  pp:17, gf:25, gc:50, gd:-25},
+],
+
+goleadores = [
+  { nom:"Mbappé",       equipo:"Real Madrid",   goles:24, avatar:"MB" },
+  { nom:"Unai Marín",   equipo:"Osasuna",        goles:18, avatar:"UM" },
+  { nom:"Arthur Budimir",equipo:"Osasuna",       goles:12, avatar:"AB" },
+  { nom:"Ferran Torres",equipo:"FC Barcelona",   goles:12, avatar:"FT" },
+  { nom:"Lamine Yamal", equipo:"FC Barcelona",   goles:11, avatar:"LY" },
+  { nom:"Mikel Oyarzabal",equipo:"Real Sociedad",goles:10, avatar:"MO" },
+];
+
+const jornada27 = [
+  { local:"Levante UD", esc_l:"LE", vis:"Alavés",        esc_v:"AL", res:"2-1", fecha:"27/02 20:15" },
+  { local:"R. Vallecano",esc_l:"RV",vis:"Athletic Club", esc_v:"ATH",res:"1-1", fecha:"28/02 18:30" },
+  { local:"Barcelona",  esc_l:"BA", vis:"Villarreal",     esc_v:"VI", res:"3-1", fecha:"28/02 16:15" },
+  { local:"Mallorca",   esc_l:"MA", vis:"Real Sociedad",  esc_v:"RS", res:"0-2", fecha:"29/02 20:00" },
+  { local:"Real Oviedo",esc_l:"OV", vis:"Atl. Madrid",   esc_v:"AT", res:"0-4", fecha:"29/02 17:00" },
+  { local:"Elche CF",   esc_l:"EL", vis:"RCD Espanyol",  esc_v:"ES", res:"1-2", fecha:"01/03 16:00" },
+];
+
+const jornada28 = [
+  { local:"Barcelona",  esc_l:"BA", vis:"Real Madrid",   esc_v:"RM", res:"2-2", fecha:"15/03 21:00" },
+  { local:"Atl. Madrid",esc_l:"AT", vis:"Villarreal",    esc_v:"VI", res:"1-0", fecha:"15/03 18:30" },
+  { local:"Real Betis", esc_l:"BE", vis:"Girona",        esc_v:"GI", res:"2-1", fecha:"16/03 16:15" },
+  { local:"Osasuna",    esc_l:"OS", vis:"Sevilla",       esc_v:"SE", res:"3-0", fecha:"16/03 14:00" },
+  { local:"Valencia",   esc_l:"VA", vis:"Alavés",        esc_v:"AL", res:"1-1", fecha:"16/03 20:00" },
+  { local:"Celta Vigo", esc_l:"CE", vis:"Mallorca",      esc_v:"MA", res:"2-0", fecha:"17/03 20:00" },
+];
+
+const jornada29 = [
+  { local:"Real Madrid", esc_l:"RM", vis:"Osasuna",      esc_v:"OS", res:null,  fecha:"22/03 21:00" },
+  { local:"Villarreal",  esc_l:"VI", vis:"Barcelona",    esc_v:"BA", res:null,  fecha:"22/03 18:30" },
+  { local:"Girona",      esc_l:"GI", vis:"Atl. Madrid",  esc_v:"AT", res:null,  fecha:"22/03 16:15" },
+  { local:"Alavés",      esc_l:"AL", vis:"Real Betis",   esc_v:"BE", res:null,  fecha:"23/03 20:00" },
+  { local:"Sevilla",     esc_l:"SE", vis:"Celta Vigo",   esc_v:"CE", res:null,  fecha:"23/03 16:15" },
+  { local:"RCD Espanyol",esc_l:"ES", vis:"Valencia",     esc_v:"VA", res:null,  fecha:"23/03 14:00" },
+];
+
+const proximosBarca = [
+  { rival:"FC Barcelona vs Levante UD", fecha:"20 feb 2026", hora:"16:15", esc:"LE" },
+  { rival:"FC Barcelona vs Real Madrid", fecha:"28 feb 2026", hora:"21:00", esc:"RM" },
+  { rival:"FC Barcelona vs Osasuna",    fecha:"07 mar 2026", hora:"18:30", esc:"OS" },
+];
+
+const noticiasSec = [
+  { emoji:"🏆", titulo:"Mbappé anota hat-trick en el Clásico y alcanza 30 goles en Liga", fecha:"16 de marzo 2026" },
+  { emoji:"🦁", titulo:"Lamine Yamal podría ser el jugador estrella del Barça hasta 2031", fecha:"15 de marzo 2026" },
+  { emoji:"⚽", titulo:"Girona, la sorpresa que continúa en la pelea europea", fecha:"14 de marzo 2026" },
+];
+
+const ultimaHora = [
+  { hora:"10:28", texto:"Alavés borra a la selección" },
+  { hora:"11:10", texto:"Cancelo: 'Tito lo merecía'" },
+  { hora:"12:03", texto:"Bernabéu: 'En la esquina no habríamos perdido'" },
+];
+
+const foroSidebar = [
+  { emoji:"🔥", titulo:"Jude Bellingham, el mejor fichaje de la Liga", respuestas:32 },
+  { emoji:"⚽", titulo:"Girona, la sorpresa continúa", respuestas:25 },
+  { emoji:"🗣️", titulo:"Madrid gana pero sin brillar", respuestas:19 },
+];
+
+const temasForo = [
+  { inicial:"M", nom:"Martí Segura",    titulo:"Renovación de Pedri hasta 2030", replies:12 },
+  { inicial:"L", nom:"Laura Ros",       titulo:"Rumors sobre el posible fichaje de Haaland",  replies:9 },
+  { inicial:"N", nom:"Núria T.",      titulo:"¿Merece Bellingham ser Balón de Oro?",  replies:6 },
+  { inicial:"J", nom:"Jordi V.",         titulo:"El VAR en España: ¿necesita reforma?", replies:21 },
+  { inicial:"P", nom:"Pilar C.",        titulo:"Análisis táctico del Clásico", replies:15 },
+  { inicial:"A", nom:"Andrea M.",       titulo:"Mejores jóvenes de la temporada", replies:8 },
+];
+
+const trendingTemas = [
+  { titulo:"Rumors sobre el posible fichaje de Haaland", count:32 },
+  { titulo:"Primera parte de la Liga", count:25 },
+  { titulo:"¿Puede el Barça alcanzar al Madrid?", count:30 },
+];
+
+const categoriasForo = [
+  { nom:"La Liga", count:73 },
+  { nom:"Champions", count:48 },
+  { nom:"Premier League", count:22 },
+  { nom:"Copa del Rey", count:15 },
+  { nom:"Real Madrid", count:9 },
+];
+
+// ===== RENDER FUNCTIONS =====
+function getPosBar(pos) {
+  if (pos <= 4) return 'pos-champions';
+  if (pos === 5) return 'pos-europa';
+  if (pos === 6) return 'pos-conference';
+  if (pos >= 16) return 'pos-descenso';
+  return 'pos-none';
+}
+
+function renderTabla(tbodyId, equiposList, showGF = false) {
+  const tbody = document.getElementById(tbodyId);
+  tbody.innerHTML = '';
+  equiposList.forEach(e => {
+    const posClass = getPosBar(e.pos);
+    const rowClass = e.pos === 2 ? 'row-highlight-user' : (e.pos >= 16 ? 'row-highlight-descenso' : '');
+    const extraCols = showGF ? `<td>${e.gf}</td><td>${e.gc}</td>` : '';
+    tbody.innerHTML += `
+      <tr class="${rowClass}">
+        <td><span class="pos-bar ${posClass}"></span><span class="pos-num">${e.pos}</span></td>
+        <td><div class="team-cell"><div class="escudo ${e.cls}">${e.esc}</div>${e.nom}</div></td>
+        <td class="pts-col">${e.pt}</td>
+        <td>${e.pj}</td><td>${e.pg}</td><td>${e.pe}</td><td>${e.pp}</td>
+        ${extraCols}
+        <td style="color:${e.gd>0?'var(--green)':e.gd<0?'var(--red)':'var(--gray)'}; font-weight:600">${e.gd > 0 ? '+' : ''}${e.gd}</td>
+      </tr>`;
+  });
+}
+
+function renderGoleadores() {
+  const el = document.getElementById('goleadores-list');
+  el.innerHTML = goleadores.map((g, i) => `
+    <div class="goleador-item">
+      <span class="goleador-rank ${i < 3 ? 'top3' : ''}">${i+1}</span>
+      <div class="goleador-avatar">${g.avatar}</div>
+      <div class="goleador-info">
+        <div class="goleador-nombre">${g.nom}</div>
+        <div class="goleador-equipo">${g.equipo}</div>
+      </div>
+      <div class="goleador-goles">${g.goles}</div>
+    </div>`).join('');
+}
+
+function renderProximos() {
+  const el = document.getElementById('proximos-barca');
+  el.innerHTML = proximosBarca.map(p => `
+    <div class="proximo-partido">
+      <div class="partido-escudos">
+        <div class="escudo e-bar">BA</div>
+        <span class="partido-vs">vs</span>
+        <div class="escudo e-${p.esc.toLowerCase()}">${p.esc}</div>
+        <span style="margin-left:6px;font-size:12px;font-weight:600;color:var(--text)">${p.rival}</span>
+      </div>
+      <div class="partido-info">
+        <div class="partido-fecha">${p.fecha}</div>
+        <div class="partido-hora">${p.hora}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderNoticiasHome() {
+  const el = document.getElementById('noticias-home');
+  el.innerHTML = noticiasSec.map(n => `
+    <div class="noticia-item">
+      <div class="noticia-img">${n.emoji}</div>
+      <div class="noticia-body">
+        <div class="noticia-titulo">${n.titulo}</div>
+        <div class="noticia-fecha">${n.fecha}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderJornadaHome() {
+  const el = document.getElementById('jornada-home');
+  el.innerHTML = jornada28.map(p => `
+    <div class="partido-card-mini">
+      <div class="partido-mini-team" style="flex-direction:column;gap:4px;align-items:flex-start">
+        <div style="display:flex;align-items:center;gap:6px"><div class="escudo" style="width:18px;height:18px;font-size:9px">${p.esc_l}</div>${p.local}</div>
+        <div style="display:flex;align-items:center;gap:6px"><div class="escudo" style="width:18px;height:18px;font-size:9px">${p.esc_v}</div>${p.vis}</div>
+      </div>
+      <div class="${p.res ? 'partido-mini-result' : 'partido-mini-upcoming'}">${p.res || p.fecha.split(' ')[1]}</div>
+    </div>`).join('');
+}
+
+let currentJornada = 'actual';
+
+function renderPartidos(jornada) {
+  const data = jornada === 'prev' ? jornada27 : jornada === 'actual' ? jornada28 : jornada29;
+  const label = jornada === 'prev' ? 'Jornada 27' : jornada === 'actual' ? 'Jornada 28 · Actual' : 'Jornada 29';
+  const el = document.getElementById('partidos-grid');
+  el.innerHTML = data.map(p => `
+    <div class="partido-full-card">
+      <div class="partido-equipos">
+        <div class="partido-team">
+          <div class="escudo-lg">${p.esc_l}</div>
+          <div class="team-name-lg">${p.local}</div>
+        </div>
+        ${p.res
+          ? `<div class="score-box">${p.res}</div>`
+          : `<div class="score-upcoming">${p.fecha.split(' ')[1]}<br><span style="font-size:10px">${p.fecha.split(' ')[0]}</span></div>`
+        }
+        <div class="partido-team">
+          <div class="escudo-lg">${p.esc_v}</div>
+          <div class="team-name-lg">${p.vis}</div>
+        </div>
+      </div>
+      <div class="partido-meta">${p.fecha}</div>
+      <button class="btn-detalle">Ver Detalle</button>
+    </div>`).join('');
+}
+
+function setJornada(j) {
+  currentJornada = j;
+  document.querySelectorAll('.jornada-btn').forEach((b, i) => {
+    b.classList.toggle('active', (i===0&&j==='prev')||(i===1&&j==='actual')||(i===2&&j==='next'));
+  });
+  renderPartidos(j);
+}
+
+function renderStatsEquipos() {
+  const rankGoles = document.getElementById('ranking-goles-equipo');
+  const rankMenos = document.getElementById('ranking-menos-goles');
+  const topGF = [...equipos].sort((a,b) => b.gf - a.gf).slice(0,5);
+  const topGC = [...equipos].sort((a,b) => a.gc - b.gc).slice(0,5);
+  const ranks = [
+    { el: rankGoles, data: topGF, field: 'gf' },
+    { el: rankMenos, data: topGC, field: 'gc' },
+  ];
+  ranks.forEach(({el, data, field}) => {
+    const posClasses = ['gold','silver','bronze','',''];
+    el.innerHTML = data.map((e,i) => `
+      <div class="ranking-item">
+        <span class="ranking-pos ${posClasses[i]}">${i+1}</span>
+        <div class="ranking-avatar ${e.cls}">${e.esc}</div>
+        <div>
+          <div class="ranking-name">${e.nom}</div>
+        </div>
+        <div class="ranking-val">${e[field]}</div>
+      </div>`).join('');
+  });
+}
+
+function renderPlayerStats() {
+  const stats = [
+    { lbl:"Goles", val:25, max:30 },
+    { lbl:"Asistencias", val:4, max:15 },
+    { lbl:"Pases clave", val:78, max:100 },
+    { lbl:"Recuperaciones", val:112, max:130 },
+    { lbl:"Km recorridos", val:286, max:350 },
+  ];
+  document.getElementById('player-stats-bars').innerHTML = stats.map(s => `
+    <div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px">
+        <span style="font-weight:600;color:var(--text)">${s.lbl}</span>
+        <span style="font-weight:700;color:var(--navy)">${s.val}</span>
+      </div>
+      <div style="background:var(--gray-light);border-radius:4px;height:6px;overflow:hidden">
+        <div style="height:100%;width:${Math.round(s.val/s.max*100)}%;background:var(--accent2);border-radius:4px;transition:width 0.5s"></div>
+      </div>
+    </div>`).join('');
+}
+
+function renderRankings() {
+  const asistencias = [
+    { nom:"Lamine Yamal", equipo:"Barcelona", val:8, av:"LY" },
+    { nom:"Lato Vidal",   equipo:"Osasuna",   val:7, av:"LV" },
+    { nom:"Artiz Osa",    equipo:"Real Madrid",val:6, av:"AO" },
+    { nom:"Bustikú",      equipo:"Barcelona",  val:5, av:"BU" },
+    { nom:"Lorenzo Yamal",equipo:"Barcelona",  val:4, av:"LY" },
+  ];
+  const golesJ = [
+    { nom:"Mbappé",       equipo:"Real Madrid", val:24, av:"MB" },
+    { nom:"Mike Oyarzábal",equipo:"Barcelona", val:12, av:"MO" },
+    { nom:"Rafael Leão",  equipo:"Real Madrid",val:11, av:"RL" },
+    { nom:"Unai Marín",   equipo:"Osasuna",    val:10, av:"UM" },
+    { nom:"Ferran Torres",equipo:"Barcelona",  val:9,  av:"FT" },
+  ];
+  const posC = ['gold','silver','bronze','',''];
+  ['ranking-asistencias','ranking-goles-jugador'].forEach((id, idx) => {
+    const data = idx === 0 ? asistencias : golesJ;
+    document.getElementById(id).innerHTML = data.map((p,i) => `
+      <div class="ranking-item">
+        <span class="ranking-pos ${posC[i]}">${i+1}</span>
+        <div class="ranking-avatar">${p.av}</div>
+        <div>
+          <div class="ranking-name">${p.nom}</div>
+          <div class="ranking-team">${p.equipo}</div>
+        </div>
+        <div class="ranking-val">${p.val}</div>
+      </div>`).join('');
+  });
+}
+
+function renderNoticias() {
+  document.getElementById('noticias-sec').innerHTML = noticiasSec.map(n => `
+    <div class="noticia-sec-card">
+      <div class="noticia-sec-img">${n.emoji}</div>
+      <div class="noticia-sec-body">
+        <div class="noticia-sec-titulo">${n.titulo}</div>
+        <div class="noticia-sec-fecha">${n.fecha}</div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('ultima-hora').innerHTML = ultimaHora.map(u => `
+    <div class="breaking-item">
+      <span class="breaking-time">${u.hora}</span>
+      <span class="breaking-text">${u.texto}</span>
+    </div>`).join('');
+
+  document.getElementById('foro-sidebar').innerHTML = foroSidebar.map(f => `
+    <div class="forum-item">
+      <div class="forum-icon">${f.emoji}</div>
+      <div class="forum-body">
+        <div class="forum-titulo">${f.titulo}</div>
+        <div class="forum-meta">${f.respuestas} respuestas</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderComunitat() {
+  document.getElementById('temas-foro').innerHTML = temasForo.map(t => `
+    <div class="tema-card">
+      <div class="tema-avatar">${t.inicial}</div>
+      <div class="tema-body">
+        <div class="tema-titulo">${t.titulo}</div>
+        <div class="tema-autor">${t.nom}</div>
+      </div>
+      <div class="tema-replies">💬 ${t.replies}</div>
+    </div>`).join('');
+
+  document.getElementById('trending-temas').innerHTML = trendingTemas.map(t => `
+    <div class="trending-item">
+      <div class="trending-tema">${t.titulo}</div>
+      <div class="trending-count">${t.count}</div>
+    </div>`).join('');
+
+  document.getElementById('categorias-foro').innerHTML = categoriasForo.map(c => `
+    <div class="categoria-item">
+      <span class="cat-name">${c.nom}</span>
+      <span class="cat-count">${c.count}</span>
+    </div>`).join('');
+}
+
+// ===== STATS TABS =====
+function setStatsTab(tab) {
+  document.querySelectorAll('.stats-tab').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('stats-equipos').style.display = tab === 'equipos' ? '' : 'none';
+  document.getElementById('stats-jugadores').style.display = tab === 'jugadores' ? '' : 'none';
+}
+
+// ===== NAVIGATION =====
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ===== INIT =====
+(function init() {
+  renderTabla('tabla-home', equipos.slice(0, 8));
+  renderTabla('tabla-full', equipos, true);
+  renderGoleadores();
+  renderProximos();
+  renderNoticiasHome();
+  renderJornadaHome();
+  renderPartidos('actual');
+  renderStatsEquipos();
+  renderPlayerStats();
+  renderRankings();
+  renderNoticias();
+  renderComunitat();
+})();
+</script>
+</body>
+</html>
