@@ -1,6 +1,13 @@
 # Futbol JAPS
 
-Web per a aficionats al futbol espanyol, creat amb disseny centrat en l'usuari per a l'assignatura Interacció Persona Ordinador (curs 2025/26). Reuneix classificació, partits, estadístiques, notícies i un fòrum en una eina de consulta ràpida.
+Web per a aficionats al futbol espanyol que reuneix classificació, partits, estadístiques, notícies i un fòrum en una eina de consulta ràpida. És un projecte de disseny centrat en l'usuari: de l'enquesta i el prototip fins al web.
+
+| | |
+| --- | --- |
+| **Assignatura** | Interacció Persona Ordinador |
+| **Curs** | Primer de carrera, 2025/26 |
+| **Grau** | Enginyeria Informàtica de Gestió i Sistemes d'Informació, TecnoCampus |
+| **Equip** | Quatre persones. Paula Barnet: disseny complet i direcció del pas a HTML |
 
 **[Obre el web](https://paulaabarnet.github.io/futbol-japs/)**
 
@@ -46,13 +53,15 @@ El punt feble va ser el cercador de jugadors, que no oferia suggeriments. La pro
 El disseny es va passar a una pàgina en HTML, CSS i JavaScript, sense llibreries. Després de l'entrega s'hi han aplicat millores que surten de la recerca i de l'avaluació:
 
 - **Cercador amb suggeriments** d'equips, jugadors i notícies, la millora que demanava l'avaluació.
-- **Fitxa de cada equip** amb la posició, els últims resultats i els pròxims partits.
+- **Comparador de jugadors i d'equips**, les dues seccions més demanades a l'enquesta (64% i 68%), amb gràfics cara a cara i suggeriments en escriure.
+- **Fitxa de cada equip i jugador**, amb la posició, els últims resultats i els pròxims partits de l'equip.
+- **Champions i Copa del Rey**, amb els encreuaments i el quadre de la fase final.
 - **Equip favorit**, un suggeriment de l'enquesta: es destaca a la classificació i els seus partits surten a l'inici.
 - **Versió per a mòbil**, el dispositiu que fa servir el 50% dels enquestats.
-- **Fòrum** amb cerca, categories, ordre per popularitat i temes nous.
+- **Fòrum** amb cerca, categories, ordre per popularitat, temes i respostes. El que s'hi escriu es desa només al navegador.
 - **Accessibilitat**: contrast de text revisat i navegació amb teclat.
 
-El comparador de jugadors encara no hi és.
+![Comparador de jugadors](docs/comparador.png)
 
 ![Estadístiques de jugadors](docs/estadistiques.png)
 
