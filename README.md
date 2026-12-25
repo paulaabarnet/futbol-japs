@@ -43,13 +43,24 @@ El punt feble va ser el cercador de jugadors, que no oferia suggeriments. La pro
 
 ### 4. Web
 
-El disseny es va passar a una pàgina en HTML, CSS i JavaScript, sense llibreries. El comparador de jugadors i el cercador predictiu no formen part d'aquesta versió.
+El disseny es va passar a una pàgina en HTML, CSS i JavaScript, sense llibreries. Després de l'entrega s'hi han aplicat millores que surten de la recerca i de l'avaluació:
+
+- **Cercador amb suggeriments** d'equips, jugadors i notícies, la millora que demanava l'avaluació.
+- **Fitxa de cada equip** amb la posició, els últims resultats i els pròxims partits.
+- **Equip favorit**, un suggeriment de l'enquesta: es destaca a la classificació i els seus partits surten a l'inici.
+- **Versió per a mòbil**, el dispositiu que fa servir el 50% dels enquestats.
+- **Fòrum** amb cerca, categories, ordre per popularitat i temes nous.
+- **Accessibilitat**: contrast de text revisat i navegació amb teclat.
+
+El comparador de jugadors encara no hi és.
 
 ![Estadístiques de jugadors](docs/estadistiques.png)
 
+<img src="docs/mobil.png" alt="Pàgina d'inici al mòbil" width="300">
+
 ## Sobre el contingut
 
-És una demostració acadèmica. Els resultats, les estadístiques, les notícies, les declaracions i els missatges del fòrum són de mostra i no s'han de prendre com a informació real. El projecte no té cap relació amb LaLiga, els clubs ni els jugadors que hi surten.
+És una demostració acadèmica. Els resultats, les estadístiques, les notícies i els missatges del fòrum són de mostra i no s'han de prendre com a informació real. El projecte no té cap relació amb LaLiga, els clubs ni els jugadors que hi surten.
 
 ## Executar-lo en local
 
